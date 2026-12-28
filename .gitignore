@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project-specific ---
+
+# Secrets: only the template with placeholder values may be committed
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Client data and database dumps must never enter git history
+/data/
+/backups/
+*.dump
+*.sqlite3
+
+# Local tool settings
+.claude/settings.local.json
+CLAUDE.local.md
+.vscode/
+.idea/
+.DS_Store
