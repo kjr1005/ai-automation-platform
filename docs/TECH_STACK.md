@@ -17,6 +17,7 @@ Approved on 2026-12-28. Exact versions are in `uv.lock`.
 | Lint and format | Ruff | One fast tool for both |
 | Type checking | mypy (strict), django-stubs | Django needs the stubs for useful type information |
 | Packages | uv | Locks exact versions for repeatable installs |
+| Automated checks | GitHub Actions | The code is already on GitHub; runs `scripts/check.sh` on every push |
 | Runtime | Docker Compose | Same setup for development and one server |
 
 HTMX, for small page updates without a full reload, will be added only if the review
