@@ -1,0 +1,46 @@
+[project]
+name = "ai-automation-platform"
+version = "0.1.0"
+description = "Reusable workflow automation for small businesses"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "anthropic>=2.25.0",
+    "django>=6.1,<6.2",
+    "procrastinate[django]>=3.12.0",
+    "psycopg[binary]>=3.3.11",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs[compatible-mypy]>=6.1.4",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+# Django generates migrations.
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+# Pycodestyle, pyflakes, import order, modern syntax, likely bugs, security, Django
+select = ["E", "F", "W", "I", "UP", "B", "S", "DJ"]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest uses plain assert; test files contain invented passwords.
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+plugins = ["mypy_django_plugin.main", "pydantic.mypy"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]

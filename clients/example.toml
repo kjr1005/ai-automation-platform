@@ -1,0 +1,4 @@
+# Invented client for development and tests. Real client files stay out of git.
+business_name = "Example Early Learning Center"
+time_zone = "America/New_York"
+industry = "childcare"

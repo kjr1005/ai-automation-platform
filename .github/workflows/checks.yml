@@ -1,0 +1,38 @@
+# Runs scripts/check.sh on GitHub, so it matches what runs locally.
+name: Checks
+
+on: push
+
+# The checks only need to read the code.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to exact commits, because a tag can be moved to other code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.14"
+
+      # Placeholder values only. These checks never need real secrets.
+      - run: cp .env.example .env
+
+      # --locked fails if uv.lock doesn't match pyproject.toml.
+      - run: uv sync --locked
+
+      - run: docker compose up -d --wait
+
+      - run: ./scripts/check.sh
