@@ -1,29 +1,51 @@
 # AI Automation Platform
 
-AI-assisted automation for small local businesses, starting with one problem:
-customer inquiries that go unanswered while the owner is busy working.
+Reusable workflow automation for small businesses, starting with childcare and early
+learning centers.
 
 **Status: planning.** There is no application code yet.
 
-## First product
+## Objectives
 
-Each web form or email inquiry is captured, summarized, and given an urgency.
-A reply is drafted that asks for any missing details, and the owner approves it
-before it is sent.
+- Solve one real problem well before building a general framework.
+- Keep the core independent of any industry, so it can serve other businesses later.
+- Let every channel, including voice later, use the same workflow and approvals.
+- Keep people in control: code runs the workflow, AI assists, and a person approves
+  every outbound message.
 
-The reusable platform comes later, extracted from solutions that already work.
+## First solution
+
+Parent inquiries from a web form or email are captured and summarized. A reply is
+drafted that asks for any missing details, and the director approves it before it is
+sent. This is still being tested through owner interviews.
+
+## Architecture in brief
+
+One Django application and one PostgreSQL database per client.
+
+| Layer | Contents |
+|---|---|
+| Core | Requests, workflow state, approvals, messages, audit log, AI module |
+| Industry module | Childcare fields, rules, and workflows |
+| Adapters | Connections to outside services |
+| Client configuration | Settings for one business |
 
 ## Documents
 
 | Document | Contents |
 |---|---|
-| [docs/BRIEF.md](docs/BRIEF.md) | Who the first product is for, what it does, and what is unproven |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Decisions, their reasons, and when to revisit them |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Planned system design |
-| [ROADMAP.md](ROADMAP.md) | Phases and their exit conditions |
-| [SECURITY.md](SECURITY.md) | Security and data handling rules |
+| [Requirements](docs/REQUIREMENTS.md) | Scope, and what is confirmed or only assumed |
+| [Architecture](docs/ARCHITECTURE.md) | Layers, components, and data flow |
+| [Channels](docs/CHANNELS.md) | Web, email, staff, API, and future voice access |
+| [Data model](docs/DATA_MODEL.md) | Entities, extensions, and tenancy |
+| [Workflow engine](docs/WORKFLOW_ENGINE.md) | States, approvals, and error recovery |
+| [Technology stack](docs/TECH_STACK.md) | Tools chosen and alternatives considered |
+| [Roadmap](docs/ROADMAP.md) | Phases, dependencies, and milestones |
+| [Decisions](docs/DECISIONS.md) | Decisions, reasons, and open questions |
+| [Security](SECURITY.md) | Security and data handling rules |
 | [CLAUDE.md](CLAUDE.md) | Instructions for Claude Code in this repository |
 
-## Setup
+## Development setup
 
-Setup instructions will be added with the project foundation in Phase 1.
+There is nothing to run yet. Development will need Linux or WSL2, Git, Docker with
+Compose, Python 3.14, and uv. Exact commands will be added in Phase 1.

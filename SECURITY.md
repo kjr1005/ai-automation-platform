@@ -5,11 +5,16 @@ description of controls that already exist.**
 
 ## Data we expect to handle
 
-Names, phone numbers, email and street addresses, and whatever customers write in
-their messages. Treat all of it as confidential.
+Parents' names, phone numbers, and email addresses, a child's age range and desired
+start and schedule, and whatever parents write in their messages. Treat all of it as
+confidential.
 
-Do not take on health, payment card, legal, or similarly regulated data without a
-separate review. Customers may still include sensitive details unprompted.
+Information about children needs particular care. Don't ask for a child's name, birth
+date, photo, or home address in version 1.
+
+Do not take on health, custody, subsidy, payment card, or similarly regulated data
+without a separate review. Parents may still include sensitive details unprompted, so
+protect message text as if it contains them.
 
 ## Rules
 
@@ -32,12 +37,23 @@ separate review. Customers may still include sensitive details unprompted.
   and has no direct access to email, the database, or secrets.
 - Validate AI output before using it, and escape it before displaying it.
 - Take the reply address from the original inquiry, never from AI output.
-- Send the AI provider only the data that step needs.
+- Send the AI provider only the data that step needs. Leave out contact details unless
+  the step requires them.
+- Check how long the provider keeps data for the chosen model.
 
 ### Actions and access
 - A person approves every outbound message.
 - Require login for the review page, and rate-limit public endpoints.
+- Check permission on the server for every approval.
 - Record who approved what, and which prompt and model version produced it.
+
+### Voice (when added)
+- Tell callers they are speaking to an automated assistant.
+- Treat transcripts as untrusted input and as confidential data.
+- Don't treat caller ID as proof of identity, or reveal existing records to a caller.
+- Limit the voice AI to a short list of actions that code checks.
+- Verify that provider webhooks are genuine, and set call length and spending limits.
+- Get legal advice on recording, consent, and automated calls before going live.
 
 ## Before the pilot
 
@@ -48,7 +64,8 @@ separate review. Customers may still include sensitive details unprompted.
 - [ ] AI spending limit and alerts set
 - [ ] Prompt injection cases included in the sample inquiries
 - [ ] Dependencies checked for known vulnerabilities
-- [ ] Professional advice obtained on contracts, privacy, liability, and insurance
+- [ ] Professional advice obtained on contracts, privacy (including children's data and
+      state childcare rules), liability, and insurance
 
 ## If something goes wrong
 
