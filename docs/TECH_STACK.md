@@ -1,7 +1,6 @@
 # Technology Stack
 
-Approved on 2026-12-28. Nothing is installed yet. Versions were current on that date;
-the lock file will be the authority once it exists.
+Approved on 2026-12-28. Exact versions are in `uv.lock`.
 
 ## Selections
 
@@ -73,12 +72,12 @@ because the model's internal reasoning also counts as output.
 **Data retention:** Opus 5.6 requires the provider to retain data for 30 days. Check
 the terms of any candidate model against what a client is told before the pilot.
 
-## To verify in Phase 1
+## Verified in Phase 1
 
-- **Procrastinate on Python 3.14.** It requires 3.11 or later but doesn't state which
-  versions are tested. If it fails, use Python 3.13 or reconsider the queue.
-- **mypy strict with Django.** If it produces many false errors, relax specific rules
-  and record why.
+- **Procrastinate on Python 3.14** works. `tests/test_jobs.py` confirms that a worker
+  runs jobs, and that a rollback removes both the data and its job.
+- **mypy strict with Django** passes with no rules relaxed. Watch this as models are
+  added.
 
 ## Adding a dependency
 

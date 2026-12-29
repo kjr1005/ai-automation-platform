@@ -3,7 +3,7 @@
 Reusable workflow automation for small businesses, starting with childcare and early
 learning centers.
 
-**Status: planning.** There is no application code yet.
+**Status: foundation.** The project skeleton runs, but no inquiry features exist yet.
 
 ## Objectives
 
@@ -47,5 +47,26 @@ One Django application and one PostgreSQL database per client.
 
 ## Development setup
 
-There is nothing to run yet. Development will need Linux or WSL2, Git, Docker with
-Compose, Python 3.14, and uv. Exact commands will be added in Phase 1.
+You need Linux or WSL2, Docker with Compose, Python 3.14, and
+[uv](https://docs.astral.sh/uv/).
+
+```bash
+cp .env.example .env            # local settings; never commit .env
+export UV_ENV_FILE=.env         # makes uv load them, in this terminal only
+uv sync                         # install the locked packages
+docker compose up -d --wait     # start PostgreSQL
+uv run python manage.py migrate
+uv run python manage.py createsuperuser
+uv run python manage.py runserver
+```
+
+Then open <http://localhost:8000/admin/>. The home page shows "not found" because no
+other pages exist yet.
+
+| Task | Command |
+|---|---|
+| Run every check | `./scripts/check.sh` |
+| Fix formatting | `uv run ruff format .` |
+| Create a migration | `uv run python manage.py makemigrations` |
+| Run the job worker | `uv run python manage.py procrastinate worker` |
+| Stop the database | `docker compose down` (adding `-v` **deletes its data**) |

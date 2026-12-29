@@ -30,11 +30,11 @@ owner is interested in a pilot.
 
 ## Phase 1: Foundation
 
-- [ ] Test Procrastinate on Python 3.14
-- [ ] Project layout, locked dependencies, and Docker Compose with PostgreSQL
-- [ ] Formatting, linting, strict type checking, and tests
+- [x] Test Procrastinate on Python 3.14
+- [x] Project layout, locked dependencies, and Docker Compose with PostgreSQL
+- [x] Formatting, linting, strict type checking, and tests
 - [ ] Automated checks on every push
-- [ ] Configuration loading and `.env.example`
+- [x] Configuration loading and `.env.example`
 
 **Testing milestone:** One test uses the real database, and one fails if `core`
 imports an industry module or adapter.

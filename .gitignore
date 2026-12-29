@@ -243,3 +243,7 @@ CLAUDE.local.md
 .vscode/
 .idea/
 .DS_Store
+
+# Client settings: only the invented example may be committed
+/clients/*
+!/clients/example.toml

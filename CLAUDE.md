@@ -1,8 +1,8 @@
 # CLAUDE.md
 
 Business automation for small businesses, starting with parent inquiries at childcare
-centers. The core must stay independent of any industry. The project is in the
-planning stage, with no application code yet. Check `docs/ROADMAP.md` for the current
+centers. The core must stay independent of any industry. The project
+skeleton exists, but no inquiry features do. Check `docs/ROADMAP.md` for the current
 phase.
 
 ## Read when relevant
@@ -42,10 +42,19 @@ phase.
 - Put client differences in configuration, not in branches or forks.
 - Test business rules without calling the AI provider.
 
+## Commands
+
+Run `export UV_ENV_FILE=.env` first. PostgreSQL must be running.
+
+- Setup: `uv sync`, `docker compose up -d --wait`, `uv run python manage.py migrate`
+- All checks: `./scripts/check.sh`, before calling work finished
+- One test: `uv run pytest tests/test_config.py -k name`
+- Format: `uv run ruff format .`
+
 ## Keeping documents current
 
 - Record significant decisions in `docs/DECISIONS.md`. Don't silently contradict an
   accepted one.
 - Update `docs/ROADMAP.md` when work is finished, and the matching design document when
   the design changes.
-- Add setup, test, and lint commands here once they exist.
+- Keep the commands above and in `README.md` correct.

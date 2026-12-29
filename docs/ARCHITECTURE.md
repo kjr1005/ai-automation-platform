@@ -1,6 +1,7 @@
 # Architecture
 
-This describes the **planned** design. Nothing here is built yet. Reasons for the
+This describes the **planned** design. Only the project skeleton exists so far: the
+layout, configuration, staff user model, and job queue setup. Reasons for the
 main choices are in [DECISIONS.md](DECISIONS.md).
 
 ## Overview
@@ -28,8 +29,8 @@ unreliable steps, so an inquiry is saved even if the AI provider is down.
 | **Adapters** | Code for one outside service, such as an email or voice provider | Core services and interfaces |
 | **Project** | Settings, URLs, and the wiring that joins the layers | Everything |
 
-**Core never imports from an industry module or an adapter.** An automated test will
-enforce this. It is the one rule that keeps the code reusable, and it is cheap to
+**Core never imports from an industry module or an adapter.** `tests/test_boundaries.py`
+enforces this. It is the one rule that keeps the code reusable, and it is cheap to
 follow from the start.
 
 "Core" is not a finished framework. Put something there when it is plainly not
@@ -42,14 +43,16 @@ Web, email, staff pages, and later voice and outside APIs all use the same appli
 services in core. Channels translate; they never make business decisions. The common
 format and the plan for voice are in [CHANNELS.md](CHANNELS.md).
 
-## Planned layout
+## Layout
 
 ```
 config/       Django settings, URLs, wiring
 core/         Django app: shared models, workflow state, approvals
-core/ai/      The only code that calls the AI provider
+core/ai/      The only code that calls the AI provider (planned)
 childcare/    Django app: childcare models, rules, prompts, workflows
 adapters/     Outside services
+clients/      Client configuration; git holds only the example
+scripts/      Development commands
 tests/
 ```
 

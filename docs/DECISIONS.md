@@ -158,8 +158,9 @@ complex.
 
 **Why:** It queues jobs in PostgreSQL, so a state change and its job are saved
 together, with no extra service.
-**Cost:** Smaller community than Celery. Python 3.14 support must be tested first.
-**Revisit:** If that test fails, or job volume strains the database.
+**Cost:** Smaller community than Celery. Python 3.14 support was tested
+and works.
+**Revisit:** If job volume strains the database.
 
 ## 19. Limit the childcare data we collect
 
