@@ -40,6 +40,8 @@ One Django application and one PostgreSQL database per client.
 | [Data model](docs/DATA_MODEL.md) | Entities, extensions, and tenancy |
 | [Workflow engine](docs/WORKFLOW_ENGINE.md) | States, approvals, and error recovery |
 | [Technology stack](docs/TECH_STACK.md) | Tools chosen and alternatives considered |
+| [Interview guide](docs/INTERVIEW_GUIDE.md) | Questions for childcare owners, and what the answers would change |
+| [Market research](docs/MARKET_RESEARCH.md) | What existing childcare software already does |
 | [Roadmap](docs/ROADMAP.md) | Phases, dependencies, and milestones |
 | [Decisions](docs/DECISIONS.md) | Decisions, reasons, and open questions |
 | [Security](SECURITY.md) | Security and data handling rules |

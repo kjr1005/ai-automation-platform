@@ -2,8 +2,7 @@
 
 Move on when the exit condition is met, not on a date.
 
-**Current phase: 0.** Phase 1 can run alongside it, because the foundation is
-useful whatever the interviews show.
+**Current phase: 0.** Phase 1 is complete.
 
 | Phase | Depends on |
 |---|---|
@@ -20,8 +19,10 @@ useful whatever the interviews show.
 
 - [x] Draft the [requirements](REQUIREMENTS.md)
 - [x] Approve the architecture and [technology stack](TECH_STACK.md)
-- [ ] Interview three to five childcare owners or directors
-- [ ] Check what their existing software does and whether it offers an API
+- [x] Review what common childcare software does and whether it offers an API
+      ([findings](MARKET_RESEARCH.md))
+- [ ] Interview three to five childcare owners or directors, using the
+      [interview guide](INTERVIEW_GUIDE.md)
 - [ ] Check any employment agreement for side work and intellectual property terms
 - [ ] Update the requirements and confirm or replace the proposed decisions
 
@@ -33,7 +34,7 @@ owner is interested in a pilot.
 - [x] Test Procrastinate on Python 3.14
 - [x] Project layout, locked dependencies, and Docker Compose with PostgreSQL
 - [x] Formatting, linting, strict type checking, and tests
-- [ ] Automated checks on every push
+- [x] Automated checks on every push
 - [x] Configuration loading and `.env.example`
 
 **Testing milestone:** One test uses the real database, and one fails if `core`

@@ -89,21 +89,12 @@ The original brief describes nine component areas. This is how they are phased.
    sooner.
 3. Directors will review drafts promptly.
 4. Their existing software (such as brightwheel, Procare, or LineLeader) does not
-   already solve this well enough. **This is the largest market risk.**
+   already solve this well enough. **This is the largest market risk**, and
+   [initial research](MARKET_RESEARCH.md) suggests it is a serious one.
 5. Centers will pay for setup plus ongoing support.
 
-## Interview questions
+## Testing them
 
-Talk to three to five owners or directors. Ask about what they do now, not whether
-they like the idea.
-
-1. How do new families usually contact you, and how many do each month? How many of
-   those are phone calls, and how many go to voicemail?
-2. What happens when one arrives while you're busy?
-3. Think of the last family you lost touch with. What happened?
-4. Walk me through the steps from first contact to a child's first day.
-5. Which software do you use? What do you still do by hand or in spreadsheets?
-6. Which administrative task takes the most time each week?
-7. What have you already tried or paid for?
-
-Keep names and contact details out of this repository when recording findings.
+Talk to three to five owners or directors using the
+[interview guide](INTERVIEW_GUIDE.md). Keep names, contact details, and completed notes
+out of this repository.
